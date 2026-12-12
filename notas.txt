@@ -1,0 +1,14 @@
+*comando para testear conexión:v
+
+	Test-NetConnection 192.168.74.128 -Port 502
+
+netstat -ano | findstr ":502"
+
+Get-Process -Id 11048
+
+*para identificar puerto y owningproces
+
+	Get-NetTCPConnection -LocalPort 502 -State Listen |
+	Select-Object LocalAddress, LocalPort, OwningProcess
+
+Get-Process -Id 11048
